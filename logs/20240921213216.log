@@ -5,16 +5,16 @@ Testcase_NO: 168
 Testcase_DES: Normal Case
 Status: Passed
 Logs:
-20240921172405, [INFO] Test case no [168] is running...
-20240921172406, [INFO] Test case no [168] is finished!
+20240921213219, [INFO] Test case no [168] is running...
+20240921213219, [INFO] Test case no [168] is finished!
 -------------------------><-------------------------
 
 Testcase_NO: 169
 Testcase_DES: Abnormal Case
 Status: Failed
 Logs:
-20240921172406, [INFO] Test case no [169] is running...
-20240921172406, [ERROR] Test case [169] has no function. SKIPPED!
-20240921172406, [INFO] Test case no [169] is finished!
+20240921213219, [INFO] Test case no [169] is running...
+20240921213219, [ERROR] Test case [169] has no function. SKIPPED!
+20240921213219, [INFO] Test case no [169] is finished!
 
 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||X||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
