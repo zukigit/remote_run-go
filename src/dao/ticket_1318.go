@@ -1,25 +1,24 @@
-package tickets
+package dao
 
 import (
 	"fmt"
-	"zukigit/remote_run-go/src/dao"
 )
 
 type Ticket_1318 struct {
 	no          uint
 	description string
-	auth        *dao.Auth
-	testcases   []dao.TestCase
+	auth        *Auth
+	testcases   []TestCase
 }
 
-func (t *Ticket_1318) Set_values(auth *dao.Auth) {
+func (t *Ticket_1318) Set_values(auth *Auth) {
 	t.no = 1318
 	t.description = "Fixed for negative JOB_EXT_CD return value."
 	t.auth = auth
 }
 
-func (t *Ticket_1318) New_testcase(testcase_id uint, testcase_description string) *dao.TestCase {
-	return dao.New_testcase(testcase_id, testcase_description, t.auth)
+func (t *Ticket_1318) New_testcase(testcase_id uint, testcase_description string) *TestCase {
+	return New_testcase(testcase_id, testcase_description, t.auth)
 }
 
 func (t *Ticket_1318) Get_no() uint {
@@ -30,11 +29,11 @@ func (t *Ticket_1318) Get_dsctn() string {
 	return t.description
 }
 
-func (t *Ticket_1318) Set_testcase(tc dao.TestCase) {
+func (t *Ticket_1318) Set_testcase(tc TestCase) {
 	t.testcases = append(t.testcases, tc)
 }
 
-func (t *Ticket_1318) Get_testcases() []dao.TestCase {
+func (t *Ticket_1318) Get_testcases() []TestCase {
 	return t.testcases
 }
 
