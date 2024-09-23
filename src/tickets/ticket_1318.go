@@ -1,24 +1,26 @@
-package dao
+package tickets
 
 import (
 	"fmt"
+	common "zukigit/remote_run-go/src"
+	"zukigit/remote_run-go/src/dao"
 )
 
 type Ticket_1318 struct {
 	no          uint
 	description string
-	auth        *Auth
-	testcases   []TestCase
+	auth        *dao.Auth
+	testcases   []dao.TestCase
 }
 
-func (t *Ticket_1318) Set_values(auth *Auth) {
+func (t *Ticket_1318) Set_values(auth *dao.Auth) {
 	t.no = 1318
 	t.description = "Fixed for negative JOB_EXT_CD return value."
 	t.auth = auth
 }
 
-func (t *Ticket_1318) New_testcase(testcase_id uint, testcase_description string) *TestCase {
-	return New_testcase(testcase_id, testcase_description, t.auth)
+func (t *Ticket_1318) New_testcase(testcase_id uint, testcase_description string) *dao.TestCase {
+	return dao.New_testcase(testcase_id, testcase_description, t.auth)
 }
 
 func (t *Ticket_1318) Get_no() uint {
@@ -29,11 +31,11 @@ func (t *Ticket_1318) Get_dsctn() string {
 	return t.description
 }
 
-func (t *Ticket_1318) Set_testcase(tc TestCase) {
+func (t *Ticket_1318) Set_testcase(tc dao.TestCase) {
 	t.testcases = append(t.testcases, tc)
 }
 
-func (t *Ticket_1318) Get_testcases() []TestCase {
+func (t *Ticket_1318) Get_testcases() []dao.TestCase {
 	return t.testcases
 }
 
@@ -55,7 +57,7 @@ func (t *Ticket_1318) Add_testcases() {
 	// Add your test case here
 	// ticket 168
 	tc_170 := t.New_testcase(170, "Default Case Check. Linux AGENT")
-	tc_func := func() Testcase_status {
+	tc_func := func() common.Testcase_status {
 		std_out, error := tc_170.Jobarg_exec("TICKET_1318_linux")
 		if error != nil {
 			tc_170.Err_log("Error: %s, std_out: %s", error.Error(), std_out)
