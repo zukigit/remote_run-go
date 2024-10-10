@@ -9,13 +9,12 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// listCmd represents the list command
-var listCmd = &cobra.Command{
-	Use:   "list",
+// ticketsCmd represents the tickets command
+var ticketsCmd = &cobra.Command{
+	Use:   "tickets",
 	Short: "List all avaliable tickets.",
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("Total ticket:", len(tkts))
-		fmt.Println()
+		fmt.Println("Tickets:")
 		for index, t := range tkts {
 			fmt.Printf("(%d) %d - %s\n", index+1, t.Get_no(), t.Get_dsctn())
 		}
@@ -23,5 +22,5 @@ var listCmd = &cobra.Command{
 }
 
 func init() {
-	rootCmd.AddCommand(listCmd)
+	rootCmd.AddCommand(ticketsCmd)
 }
